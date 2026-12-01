@@ -1,0 +1,104 @@
+# Keyboard Layout & Layer Keymap Overview
+
+This document provides a complete overview of all physical keys intercepted by **Kanata** and how they behave across all primary and shifted layers.
+
+---
+
+## Modifier Legend
+
+* **`SC`** = `Super + Ctrl` (armed for next keypress)
+* **`SS`** = `Super + Shift` (armed for next keypress; special rule: arrow navigation on `h j k l` can be repeated without re-arming each time)
+* **`SAS`** = `Super + Alt + Shift` (armed for next keypress)
+* **`NULL`** = Key disabled (`XX` / no-op) in this layer
+* **`(transparent)`** = Key not overridden in this layer (falls through to standard base output)
+* **`esc`** = `Escape`
+* **`ret`** = `Enter`
+* **`bspc`** = `Backspace`
+* **`del`** = `Delete`
+* **`lmet`** = `Left Meta` (the **Super** / **Windows** key)
+*  `panic button` = `alt + caps` (It takes you to base and reset all the held hotkeys from r2)
+
+---
+
+## Layer Activation Guide
+
+* **`base` (`r0`)**: Standard typing mode.
+* **`r1`**: Tapped or held `Right Alt`. Numbers and shifted symbols.
+* **`r1s`**: `Shift` while in `r1`. Keeps numbers and reveals paired punctuation / NumLock.
+* **`r2`**: Tapped `Super`. Function keys, navigation, and window manager leader arms.
+* **`r2s`**: `Shift` while in `r2`. Extends function keys (`F11`, `F12`) and navigation (`Home`, `PgDn`, `PgUp`, `End`).
+* **`r3`**: `Right Alt + Space`. Direct unshifted brackets and math symbols.
+* **`r3s`**: `Shift` while in `r3` (inherits transparent fallbacks).
+
+---
+
+## Complete Physical Key Matrix
+
+| Physical Key | base (r0)               | base_shifted (r0s)      | r1               | r1s              | r2           | r2s          | r3        | r3s       |
+| :----------- | :---------------------- | :---------------------- | :--------------- | :--------------- | :----------- | :----------- | :-------- | :-------- |
+| **`caps`**   | `esc`                   | `esc`                   | `esc`            | `esc`            | `esc`        | `esc`        | `esc`     | `esc`     |
+| **`[`**      | `bspc`                  | `del`                   | `bspc`           | `del`            | `bspc`       | `del`        | `bspc`    | `del`     |
+| **`\`**      | `ret`                   | `ret`                   | `ret`            | `ret`            | `ret`        | `ret`        | `ret`     | `ret`     |
+| **`ralt`**   | Tap: `r1`, Hold: `r1`   | Tap: `r1`, Hold: `r1`   | `to_base`        | `to_base`        | `r1` (held)  | `r1s` (held) | `to_base` | `to_base` |
+| **`lmet`**   | Tap: `r2`, Hold: `lmet` | Tap: `r2`, Hold: `lmet` | `lmet`           | `lmet`           | Tap: `to_base`, Hold: `lmet` | Tap: `to_base`, Hold: `lmet` | `lmet`    | `lmet`    |
+| **`spc`**    | `spc`                   | `spc`                   | `spc`            | `spc`            | `spc`        | `spc`        | `spc`     | `spc`     |
+| **`lsft`**   | `lsft` (chord: `caps`)  | `lsft`                  | `r1s` (held)     | `lsft`           | `r2s` (held) | `lsft`       | `lsft`    | `lsft`    |
+| **`rsft`**   | `rsft` (chord: `caps`)  | `rsft`                  | `r1s` (held)     | `rsft`           | `r2s` (held) | `rsft`       | `rsft`    | `rsft`    |
+| **`q`**      | `q`                     | `Q`                     | `!`              | `!`              | `F1`         | `F11`        | `NULL`    | `NULL`    |
+| **`w`**      | `w`                     | `W`                     | `@`              | `@`              | `F2`         | `F12`        | `NULL`    | `NULL`    |
+| **`e`**      | `e`                     | `E`                     | `#`              | `#`              | `F3`         | `F3`         | `NULL`    | `NULL`    |
+| **`r`**      | `r`                     | `R`                     | `$`              | `$`              | `F4`         | `F4`         | `NULL`    | `NULL`    |
+| **`t`**      | `t`                     | `T`                     | `%`              | `%`              | `F5`         | `F5`         | `NULL`    | `NULL`    |
+| **`y`**      | `y`                     | `Y`                     | `~`              | `~`              | `F6`         | `F6`         | `NULL`    | `NULL`    |
+| **`u`**      | `u`                     | `U`                     | `` ` ``          | `` ` ``          | `F7`         | `F7`         | `NULL`    | `NULL`    |
+| **`i`**      | `i`                     | `I`                     | `&`              | `&`              | `F8`         | `F8`         | `NULL`    | `NULL`    |
+| **`o`**      | `o`                     | `O`                     | `*`              | `*`              | `F9`         | `F9`         | `NULL`    | `NULL`    |
+| **`p`**      | `p`                     | `P`                     | `^`              | `^`              | `F10`        | `F10`        | `NULL`    | `NULL`    |
+| **`a`**      | `a`                     | `A`                     | `1`              | `1`              | `SAS`        | `NULL`       | `+`       | `+`       |
+| **`s`**      | `s`                     | `S`                     | `2`              | `2`              | `NULL`       | `NULL`       | `[`       | `[`       |
+| **`d`**      | `d`                     | `D`                     | `3`              | `3`              | `SC`         | `NULL`       | `{`       | `{`       |
+| **`f`**      | `f`                     | `F`                     | `4`              | `4`              | `SS`         | `NULL`       | `(`       | `(`       |
+| **`g`**      | `g`                     | `G`                     | `5`              | `5`              | `NULL`       | `NULL`       | `<`       | `<`       |
+| **`h`**      | `h`                     | `H`                     | `6`              | `6`              | `Left`       | `Home`       | `>`       | `>`       |
+| **`j`**      | `j`                     | `J`                     | `7`              | `7`              | `Down`       | `PgDn`       | `)`       | `)`       |
+| **`k`**      | `k`                     | `K`                     | `8`              | `8`              | `Up`         | `PgUp`       | `}`       | `}`       |
+| **`l`**      | `l`                     | `L`                     | `9`              | `9`              | `Right`      | `End`        | `]`       | `]`       |
+| **`;`**      | `;`                     | `:`                     | `0`              | `0`              | `NULL`       | `NULL`       | `-`       | `_`       |
+| **`'`**      | `'`                     | `"`                     | `'`              | `"`              | `del`        | `del`        | `NULL`    | `NULL`    |
+| **`z`**      | `z`                     | `Z`                     | `PrintScreen`    | `PrintScreen`    | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
+| **`x`**      | `x`                     | `X`                     | `NULL`           | `NULL`           | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
+| **`c`**      | `c`                     | `C`                     | `Menu / Compose` | `Menu / Compose` | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
+| **`v`**      | `v`                     | `V`                     | `NULL`           | `NULL`           | `NULL`       | `NULL`       | `_`       | `_`       |
+| **`b`**      | `b`                     | `B`                     | `NULL`           | `NULL`           | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
+| **`n`**      | `n`                     | `N`                     | `CapsLock`       | `NumLock`        | `NULL`       | `NULL`       | `=`       | `=`       |
+| **`m`**      | `m`                     | `M`                     | `\`              | `\|`             | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
+| **`,`**      | `,`                     | `<`                     | `,`              | `,`              | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
+| **`.`**      | `.`                     | `>`                     | `.`              | `.`              | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
+| **`/`**      | `/`                     | `?`                     | `/`              | `?`              | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
+
+---
+
+## Removed Physical Keys Checklist & Locations
+
+For the keys you ripped out of your physical keyboard, here is where each is mapped in your virtual layers:
+
+| Ripped Physical Key | Where to Find It in Your Layers |
+| :--- | :--- |
+| **`Escape`** | Physical `caps` key (in every layer). |
+| **`Backspace`** | Physical `[` key (in every layer). |
+| **`Enter`** | Physical `\` key (in every layer). |
+| **`Delete`** | 1. `Shift + [` (in every layer).<br>2. Physical `'` key in layer `r2` / `r2s`. |
+| **`F1` – `F10`** | In `r2` (tap `Super`): keys `q w e r t y u i o p`. |
+| **`F11`, `F12`** | In `r2` (tap `Super`): `Shift + q` (`F11`), `Shift + w` (`F12`). |
+| **`0` – `9`** | In `r1` (tap/hold `Right Alt`): home row `a s d f g h j k l ;`. |
+| **`` ` `` (Grave) / `~`** | In `r1`: `u` (`` ` ``) and `y` (`~`). |
+| **`-` (Minus) / `_`** | In `r3` (`Right Alt + Space`): `;` (`-`) and `v` (`_`). |
+| **`=` (Equal) / `+`** | In `r3`: `n` (`=`) and `a` (`+`). |
+| **Arrow Keys** | In `r2` (tap `Super`): `h` (Left), `j` (Down), `k` (Up), `l` (Right). |
+| **`Home`, `End`** | In `r2` + Shift: `Shift + h` (Home), `Shift + l` (End). |
+| **`PgUp`, `PgDn`** | In `r2` + Shift: `Shift + k` (PgUp), `Shift + j` (PgDn). |
+| **`Print Screen`** | In `r1` (tap/hold `Right Alt`): key `z`. |
+| **`CapsLock`** | 1. Tap `Left Shift + Right Shift` together.<br>2. In `r1`: key `n`. |
+| **`NumLock`** | In `r1` + Shift: key `n`. |
+| **`Insert`** | *Currently unassigned* (Can be mapped to `x` or `b` in `r2`). |
+| **`Scroll Lock`** | *Currently unassigned* (Can be mapped to `z` or `c` in `r2`). |
