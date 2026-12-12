@@ -1,0 +1,13 @@
+[Unit]
+Description=Kanata keyboard remapper
+Documentation=https://github.com/jtroo/kanata
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/kanata -c /home/test/.config/kanata/kanata.kbd -p 5829
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
