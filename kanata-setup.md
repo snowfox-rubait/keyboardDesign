@@ -104,9 +104,11 @@ Core mechanisms:
   Super+Shift+arrows can repeat for tiling. `ralt+caps` panic also works
   from the armed layers.
 
-## Corrections to KEYMAP_OVERVIEW.md
+## KEYMAP_OVERVIEW.md accuracy
 
-The overview is mostly accurate, but these cells do not match the live config:
+The overview was checked row by row against `kanata.kbd` on 2026-12-12 and
+corrected on 2026-12-16. The points that are easy to get wrong, now reflected
+in the overview itself:
 
 1. **Panic is `ralt+caps`, not `alt+caps`** — and only where both keys are
    chord keys: `base` and the three armed layers. In `r1`/`r3`, `ralt` alone
@@ -116,18 +118,11 @@ The overview is mostly accurate, but these cells do not match the live config:
 2. **`lmet` in `r1`, `r1s`, `r3` is not plain Super** — it is the same
    tap-hold as base: tap goes to `r2`, hold is Super.
 3. **There is no `r3s` layer.** Shift in `r3` is plain Shift, so
-   Shift+`s` gives `{` (not `[`), Shift+`l` gives `}` (not `]`), and
-   Shift+`n` gives `+` (not `=`). Shift+`;` = `_` is correct, but only
-   because Shift+`-` is `_`.
-4. **`base_shifted (r0s)` is not a layer either** — it is ordinary shifted
-   typing, which is why the column looks like plain QWERTY shifted.
-5. The armed layers (`next_sc`/`next_ss`/`next_sas`) are missing from the
-   matrix; they are described in the legend only.
-
-Everything else in the matrix checked out row by row against `kanata.kbd`:
-r1 numbers/symbols, PrintScreen/Menu/CapsLock/NumLock placement, r2
-F1–F10 + F11/F12 on Shift+`q`/`w`, arrows and Home/PgDn/PgUp/End, and the
-r3 bracket/math row.
+   Shift+`s` gives `{`, Shift+`l` gives `}`, and Shift+`n` gives `+`.
+   Shift+`;` = `_` only because Shift+`-` is `_`.
+4. **`base + Shift` is not a layer either** — it is ordinary shifted typing.
+5. The armed layers (`next_sc`/`next_ss`/`next_sas`) are described in the
+   overview's layer guide; they are not separate matrix columns.
 
 ## Layer indicator widget
 
