@@ -23,7 +23,8 @@ sequence — `m s` 😄, `f x` 🦊, `s h r` ¯\_(ツ)_/¯.
 | [`KEYMAP_OVERVIEW.md`](KEYMAP_OVERVIEW.md) | Every intercepted key across all layers, modifier legend, layer activation, removed-keys checklist |
 | [`kanata-setup.md`](kanata-setup.md) | How it is installed and run: service, udev rule, reproduce steps, Compose/XCompose wiring, operating commands |
 | [`xcompose/GUIDE.md`](xcompose/GUIDE.md) | Full XCompose guide: chain, every sequence (Omarchy, system, custom), syntax, rules for adding more |
-| [`bangla-keyboard-setup.md`](bangla-keyboard-setup.md) | Bangla typing via fcitx5/m17n: Bijoy 52, Probhat (প্রভাত) layout tables + typing rules, Avro status (not OpenBangla) |
+| [`bangla-keyboard-setup.md`](bangla-keyboard-setup.md) | Bangla typing via fcitx5/m17n: current state, Bijoy 52 setup, Avro status (not OpenBangla) |
+| [`probhat-guide.md`](probhat-guide.md) | Probhat (প্রভাত) dedicated guide: setup, layout tables, typing rules, practice resources |
 
 ## Configs
 
