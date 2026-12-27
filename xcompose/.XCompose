@@ -6,3 +6,69 @@ include "/usr/share/omarchy/default/xcompose"
 # Identification
 <Multi_key> <space> <n> : ""
 <Multi_key> <space> <e> : ""
+
+# --- Custom starter pack (2026-12-28) ---
+# Every sequence below was conflict-checked against the system table
+# (/usr/share/X11/locale/en_US.UTF-8/Compose) and Omarchy's default file:
+# none overrides an existing sequence, and none is a prefix of another.
+# Guide: xcompose/README.md in this repo.
+
+# Emoticons: type the emoticon, get the emoji
+# (":)" and "<3" already exist in the system table as ☺ and ♥)
+<Multi_key> <colon> <D> : "😀"
+<Multi_key> <X> <D> : "😂"
+<Multi_key> <T> <underscore> <T> : "😭"
+<Multi_key> <X> <underscore> <X> : "💀"
+<Multi_key> <B> <parenright> : "😎"
+<Multi_key> <u> <w> <u> : "🥺"
+<Multi_key> <plus> <1> : "👍"
+<Multi_key> <minus> <1> : "👎"
+<Multi_key> <colon> <less> <3> : "💜"
+<Multi_key> <semicolon> <less> <3> : "💙"
+<Multi_key> <asterisk> <asterisk> : "✨"
+
+# Arrows (system table already has -> = → and <- = ←;
+# -^ is taken by ¯ macron, so up/down use a u / a d)
+<Multi_key> <a> <u> : "↑"
+<Multi_key> <a> <d> : "↓"
+
+# Symbols with no system sequence
+# (c k is taken by ǩ, so check is o k)
+<Multi_key> <o> <k> : "✓"
+<Multi_key> <c> <x> : "✗"
+<Multi_key> <s> <t> : "★"
+<Multi_key> <f> <x> : "🦊"
+<Multi_key> <t> <k> : "৳"
+
+# Keyboard symbols, k prefix (for keymap docs)
+<Multi_key> <k> <s> : "⇧"
+<Multi_key> <k> <c> : "⌃"
+<Multi_key> <k> <a> : "⌥"
+<Multi_key> <k> <w> : "⊞"
+<Multi_key> <k> <e> : "⏎"
+<Multi_key> <k> <b> : "⌫"
+<Multi_key> <k> <x> : "⎋"
+<Multi_key> <k> <t> : "⇥"
+<Multi_key> <k> <l> : "⇪"
+
+# Box drawing, b prefix; digits follow numpad positions
+<Multi_key> <b> <h> : "─"
+<Multi_key> <b> <v> : "│"
+<Multi_key> <b> <7> : "┌"
+<Multi_key> <b> <9> : "┐"
+<Multi_key> <b> <1> : "└"
+<Multi_key> <b> <3> : "┘"
+<Multi_key> <b> <5> : "┼"
+<Multi_key> <b> <8> : "┬"
+<Multi_key> <b> <2> : "┴"
+<Multi_key> <b> <4> : "├"
+<Multi_key> <b> <6> : "┤"
+
+# Kaomoji / text snippets (public-safe strings only: this file is in a
+# public repo, so no email, no private snippets)
+<Multi_key> <s> <h> <r> : "¯\\_(ツ)_/¯"
+<Multi_key> <t> <f> : "(╯°□°)╯︵ ┻━┻"
+<Multi_key> <l> <e> <n> : "( ͡° ͜ʖ ͡°)"
+<Multi_key> <t> <d> : "- [ ] "
+<Multi_key> <t> <x> : "- [x] "
+<Multi_key> <g> <h> : "github.com/snowfox-rubait/"

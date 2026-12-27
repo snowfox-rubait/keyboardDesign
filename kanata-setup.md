@@ -155,11 +155,17 @@ all three are needed:
    atomically, so the link is safe — but it dangles if the clone moves):
    includes Omarchy's
    `/usr/share/omarchy/default/xcompose` (system table via `include "%L"`,
-   emoji under `Multi_key m <letter>`, `Multi_key space space` = `—`) plus
-   the Identification slots `Multi_key space n` / `Multi_key space e`,
-   currently empty strings. fcitx5 serves the file
+   emoji under `Multi_key m <letter>`, `Multi_key space space` = `—`), the
+   Identification slots `Multi_key space n` / `Multi_key space e`
+   (intentionally empty — this repo is public and Vaultwarden covers
+   logins), and a custom starter pack added 2026-12-28 (emoticon
+   sequences, arrows, ✓/✗/★/🦊/৳, `k`-prefix keyboard symbols, `b`-prefix
+   box drawing, kaomoji/snippets; conflict-checked against the system and
+   Omarchy tables). fcitx5 serves the file
    (`XCOMPOSEFILE=/home/test/.XCompose` in the session environment).
-   Apply edits with `omarchy restart xcompose`.
+   Apply edits with `omarchy restart xcompose`. Full guide — every
+   sequence, syntax, and the rules for adding more — in
+   [`xcompose/README.md`](xcompose/README.md).
 
 `r2` `c` is the only Compose key in the layers. `c` in `r1`/`r1s` used to
 emit `menu` (the context-menu key); it was set to `XX` on 2026-12-28
