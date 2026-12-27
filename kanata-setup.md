@@ -8,8 +8,8 @@ Companion files in this repo (exact copies from the PC):
 
 - `kanata/kanata.kbd` — the live config, sha256
   `9086cefb0010c144320fe9cdef4bfbee3bbf3f25032829796a93e9ce457ed696`
-- `xcompose/.XCompose` — the live `~/.XCompose` (see
-  [Compose / XCompose](#compose--xcompose))
+- `xcompose/.XCompose` — the live `~/.XCompose` is a symlink to this file
+  (see [Compose / XCompose](#compose--xcompose))
 - `kanata/kanata.service` — the systemd unit
 - `kanata/99-uinput.rules` — the udev rule
 - `kanata-layer-indicator/` — Omarchy bar widget that shows the active layer
@@ -58,8 +58,9 @@ sudo systemctl enable --now kanata.service
 #    no other XKB remapping (kanata owns Caps/layers)
 #    ~/.config/hypr/input.lua -> input = { kb_options = "compose:menu", repeat_delay = 300, repeat_rate = 30 }
 
-# 6. Compose sequences
-cp xcompose/.XCompose ~/.XCompose
+# 6. Compose sequences (live file symlinks into this repo, stow-style;
+#    run from the repo root — on this PC the clone is ~/Projects/keyboardDesign)
+ln -sfn "$PWD/xcompose/.XCompose" ~/.XCompose
 omarchy restart xcompose   # apply ~/.XCompose changes
 ```
 
@@ -148,8 +149,11 @@ all three are needed:
    remaps the `menu` keycode to `Multi_key` at the XKB level. Omarchy's
    stock `omarchy:shift_caps_compose` does not work here — Kanata intercepts
    Caps before XKB sees it.
-3. **Sequences** (`~/.XCompose`, copied in this repo as
-   `xcompose/.XCompose`): includes Omarchy's
+3. **Sequences** (`~/.XCompose`, a symlink to `xcompose/.XCompose` in
+   this repo since 2026-12-28, so editing either path edits the same file
+   and `git status` here is the drift detector; nothing rewrites the file
+   atomically, so the link is safe — but it dangles if the clone moves):
+   includes Omarchy's
    `/usr/share/omarchy/default/xcompose` (system table via `include "%L"`,
    emoji under `Multi_key m <letter>`, `Multi_key space space` = `—`) plus
    the Identification slots `Multi_key space n` / `Multi_key space e`,

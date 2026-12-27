@@ -103,7 +103,7 @@ For the keys you ripped out of your physical keyboard, here is where each is map
 | **`Print Screen`** | In `r1` (tap/hold `Right Alt`): key `z`. |
 | **`CapsLock`** | 1. In `base`: press `Left Shift + Right Shift` together.<br>2. In `r1`: key `n`. |
 | **`NumLock`** | In `r1` + Shift: key `n`. |
-| **`Compose`** (`Multi_key`) | In `r2` (tap `Super`): key `c`. It returns to `base` immediately, so the sequence keys that follow type normally (e.g. `Super`, `c`, `m`, `s` = 😄). Sequences: `~/.XCompose` ([`xcompose/.XCompose`](xcompose/.XCompose) in this repo). |
+| **`Compose`** (`Multi_key`) | In `r2` (tap `Super`): key `c`. It returns to `base` immediately, so the sequence keys that follow type normally (e.g. `Super`, `c`, `m`, `s` = 😄). Sequences: `~/.XCompose`, symlinked to [`xcompose/.XCompose`](xcompose/.XCompose) in this repo. |
 | **`Menu`** | *Unassigned in the layers.* `c` in `r1`/`r1s` used to emit `menu`, but was removed 2026-12-28: Hyprland's `compose:menu` turned it into a second Compose key. A physical Menu key still passes through Kanata unmapped and therefore also acts as Compose. |
 | **`Insert`** | *Currently unassigned* (Can be mapped to `x` or `b` in `r2`). |
 | **`Scroll Lock`** | *Currently unassigned* (Can be mapped to `z` or `c` in `r2`). |
