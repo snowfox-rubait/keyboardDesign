@@ -25,9 +25,16 @@ Name=m17n_bn_probhat
 ```
 
 Profile order is now: `keyboard-us`, `m17n_bn_bijoyUnicode`,
-`m17n_bn_avro-phonetic`, `m17n_bn_probhat`. Switch input methods with
-**Super+I** (Omarchy) and cycle to Probhat. Verified 2026-12-28:
+`m17n_bn_probhat`. Switch input methods with **Super+I** (Omarchy) and
+cycle to Probhat. Verified 2026-12-28:
 `fcitx5-remote -s m17n_bn_probhat` switches to it and back cleanly.
+
+Avro Phonetic was temporarily disabled the same day (removed from the
+profile only, so it leaves the Super+I cycle while Probhat is being
+practised). Its file `~/.m17n.d/bn-avro-phonetic.mim` is untouched; to
+turn it back on, re-add a `m17n_bn_avro-phonetic` item to the profile
+(stop fcitx5 first, as below) or add `avro-phonetic (M17N)` in
+fcitx5-configtool.
 
 To edit the profile by hand, stop fcitx5 first
 (`systemctl --user stop omarchy-fcitx5.service`) — it rewrites the file
