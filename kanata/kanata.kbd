@@ -44,6 +44,10 @@
   arm_sc  (layer-switch next_sc)
   arm_ss  (layer-switch next_ss)
   arm_sas (layer-switch next_sas)
+
+  ;; Compose (2026-12-27): R2 c emits menu, Hyprland compose:menu turns it into Multi_key;
+  ;; return to base so the compose sequence letters type normally
+  compose_key (multi menu @to_base)
 )
 
 ;; Global Chords: Universal Panic Chord (RAlt + CapsLock -> Base) and Base triggers
@@ -79,7 +83,7 @@
   @c_caps @bdel ret  @to_base @lmet_th spc (layer-while-held r1s) (layer-while-held r1s)
   S-1  S-2  S-3  S-4  S-5  S-grv grv  S-7  S-8  S-6
   1    2    3    4    5    6    7    8    9    0    '
-  prnt XX   menu XX   XX   caps \    ,    .    /
+  prnt XX   XX   XX   XX   caps \    ,    .    /
 )
 
 ;; Shifted R1: keeps numbers accessible & unlocks paired symbols
@@ -87,7 +91,7 @@
   @c_caps @bdel ret  @to_base @lmet_th spc _ _
   S-1  S-2  S-3  S-4  S-5  S-grv grv  S-7  S-8  S-6
   1    2    3    4    5    6    7    8    9    0    S-'
-  prnt XX   menu XX   XX   nlck S-\  ,    .    S-/
+  prnt XX   XX   XX   XX   nlck S-\  ,    .    S-/
 )
 
 ;; =============================================================================
@@ -97,7 +101,7 @@
   @c_caps @bdel ret  (layer-while-held r1) @lmet_r2 spc (layer-while-held r2s) (layer-while-held r2s)
   f1   f2   f3   f4   f5   f6   f7   f8   f9   f10
   @arm_sas XX @arm_sc @arm_ss XX left down up rght XX del
-  XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
+  XX   XX   @compose_key XX XX XX XX XX XX XX
 )
 
 ;; Shifted R2: Function row extensions (Shift+Q=F11, Shift+W=F12) & Navigation extensions

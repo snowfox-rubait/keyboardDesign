@@ -2,7 +2,7 @@
 
 This document provides a complete overview of all physical keys intercepted by **Kanata** and how they behave across all primary and shifted layers.
 
-The live config is [`kanata/kanata.kbd`](kanata/kanata.kbd); how it is installed and run is in [`kanata-setup.md`](kanata-setup.md). This overview was checked against that config (verified live on the PC, 2026-12-12; config unchanged since).
+The live config is [`kanata/kanata.kbd`](kanata/kanata.kbd); how it is installed and run is in [`kanata-setup.md`](kanata-setup.md). This overview was checked against that config (re-verified live on the PC, 2026-12-28). Compose sequences live in [`xcompose/.XCompose`](xcompose/.XCompose); the wiring is documented in [`kanata-setup.md`](kanata-setup.md#compose--xcompose).
 
 ---
 
@@ -27,7 +27,7 @@ The live config is [`kanata/kanata.kbd`](kanata/kanata.kbd); how it is installed
 * **`base` (`r0`)**: Standard typing mode. There is no `r0s` layer — `base + Shift` in the matrix is ordinary shifted typing.
 * **`r1`**: Tapped or held `Right Alt` (tap toggles it on, hold activates it while held; 200 ms tap-hold). Numbers and shifted symbols. Tap `Right Alt` again to return to `base`.
 * **`r1s`**: `Shift` held while in `r1`. Keeps numbers and reveals paired punctuation / NumLock.
-* **`r2`**: Tapped `Super` (hold is plain `Super`). Function keys, navigation, and window manager leader arms. Tap `Super` again to return to `base`.
+* **`r2`**: Tapped `Super` (hold is plain `Super`). Function keys, navigation, window manager leader arms, and Compose on `c`. Tap `Super` again to return to `base`.
 * **`r2s`**: `Shift` held while in `r2`. Extends function keys (`F11`, `F12`) and navigation (`Home`, `PgDn`, `PgUp`, `End`).
 * **`r3`**: `Right Alt + Space` chord — only from `base` (or an armed layer), where both are chord keys. Direct unshifted brackets and math symbols. Tap `Right Alt` to return to `base`.
 * **`r3 + Shift`**: There is no `r3s` layer. `Shift` in `r3` is plain Shift, so it shifts whatever `r3` emits (e.g. Shift+`s` = `{`, Shift+`l` = `}`, Shift+`n` = `+`).
@@ -70,7 +70,7 @@ The live config is [`kanata/kanata.kbd`](kanata/kanata.kbd); how it is installed
 | **`'`**      | `'`                     | `"`                     | `'`              | `"`              | `del`        | `del`        | `NULL`    | `NULL`    |
 | **`z`**      | `z`                     | `Z`                     | `PrintScreen`    | `PrintScreen`    | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
 | **`x`**      | `x`                     | `X`                     | `NULL`           | `NULL`           | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
-| **`c`**      | `c`                     | `C`                     | `Menu / Compose` | `Menu / Compose` | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
+| **`c`**      | `c`                     | `C`                     | `NULL`           | `NULL`           | `Compose`    | `NULL`       | `NULL`    | `NULL`    |
 | **`v`**      | `v`                     | `V`                     | `NULL`           | `NULL`           | `NULL`       | `NULL`       | `_`       | `_`       |
 | **`b`**      | `b`                     | `B`                     | `NULL`           | `NULL`           | `NULL`       | `NULL`       | `NULL`    | `NULL`    |
 | **`n`**      | `n`                     | `N`                     | `CapsLock`       | `NumLock`        | `NULL`       | `NULL`       | `=`       | `+`       |
@@ -103,5 +103,7 @@ For the keys you ripped out of your physical keyboard, here is where each is map
 | **`Print Screen`** | In `r1` (tap/hold `Right Alt`): key `z`. |
 | **`CapsLock`** | 1. In `base`: press `Left Shift + Right Shift` together.<br>2. In `r1`: key `n`. |
 | **`NumLock`** | In `r1` + Shift: key `n`. |
+| **`Compose`** (`Multi_key`) | In `r2` (tap `Super`): key `c`. It returns to `base` immediately, so the sequence keys that follow type normally (e.g. `Super`, `c`, `m`, `s` = 😄). Sequences: `~/.XCompose` ([`xcompose/.XCompose`](xcompose/.XCompose) in this repo). |
+| **`Menu`** | *Unassigned in the layers.* `c` in `r1`/`r1s` used to emit `menu`, but was removed 2026-12-28: Hyprland's `compose:menu` turned it into a second Compose key. A physical Menu key still passes through Kanata unmapped and therefore also acts as Compose. |
 | **`Insert`** | *Currently unassigned* (Can be mapped to `x` or `b` in `r2`). |
 | **`Scroll Lock`** | *Currently unassigned* (Can be mapped to `z` or `c` in `r2`). |

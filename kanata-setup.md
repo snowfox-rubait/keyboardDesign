@@ -1,13 +1,15 @@
 # Kanata Setup (Arch / Omarchy / Hyprland)
 
 How the layout in [`KEYMAP_OVERVIEW.md`](KEYMAP_OVERVIEW.md) is actually applied
-on the PC. Verified live on 2026-12-12: service running, config validates with
+on the PC. Re-verified live on 2026-12-28: service running, config validates with
 `kanata --cfg ~/.config/kanata/kanata.kbd --check` (exit 0).
 
 Companion files in this repo (exact copies from the PC):
 
 - `kanata/kanata.kbd` — the live config, sha256
-  `5591aea02d5ad44cbc3933447ef61c17fbe9078019a42c50bcf670f039d2aa49`
+  `9086cefb0010c144320fe9cdef4bfbee3bbf3f25032829796a93e9ce457ed696`
+- `xcompose/.XCompose` — the live `~/.XCompose` (see
+  [Compose / XCompose](#compose--xcompose))
 - `kanata/kanata.service` — the systemd unit
 - `kanata/99-uinput.rules` — the udev rule
 - `kanata-layer-indicator/` — Omarchy bar widget that shows the active layer
@@ -16,15 +18,15 @@ Companion files in this repo (exact copies from the PC):
 
 | Piece | What it is |
 | :--- | :--- |
-| Binary | `kanata 1.12.0`, package `kanata-bin 1.12.0-1` (AUR), `/usr/bin/kanata`, compiled with `cmd` actions disabled |
-| Config | `~/.config/kanata/kanata.kbd` (147 lines, converted from an earlier keyd layout) |
+| Binary | `kanata 1.13.0`, package `kanata-bin 1.13.0-1` (AUR), `/usr/bin/kanata`, compiled with `cmd` actions disabled |
+| Config | `~/.config/kanata/kanata.kbd` (151 lines, converted from an earlier keyd layout) |
 | Runner | System service `kanata.service`, enabled, `WantedBy=multi-user.target`, `Restart=always`, `RestartSec=2` |
 | Command line | `/usr/bin/kanata -c /home/test/.config/kanata/kanata.kbd -p 5829` |
 | TCP server | `-p 5829`, listening on `127.0.0.1:5829` only; feeds layer-change events to the bar widget |
 | Runs as | **root** (no `User=` in the unit) |
 | Devices | No device filter in `defcfg`; kanata grabs keyboard-like `/dev/input/event*` devices itself and hot-plug watches for new ones. At boot it registered the HID keyboard (`04f3:0103`, incl. Consumer Control) and a `DP-3` device; the A4Tech mouse is not grabbed |
 | Unmapped keys | `process-unmapped-keys yes` — keys outside the 39 in `defsrc` pass through untouched |
-| Hyprland side | `~/.config/hypr/input.lua`: `kb_options = ""` (no XKB caps/compose remapping, kanata owns it), `repeat_delay = 300`, `repeat_rate = 30` |
+| Hyprland side | `~/.config/hypr/input.lua`: `kb_options = "compose:menu"` (the `menu` keycode Kanata emits on `r2` `c` becomes Compose/`Multi_key`; Kanata still owns Caps/layers), `repeat_delay = 300`, `repeat_rate = 30` |
 | Layer indicator | Omarchy plugin `kanata.layer-indicator` in the bar (see below) |
 
 No other remapper is running or installed (no keyd/kmonad/xremap), and there is
@@ -52,8 +54,13 @@ sudo cp kanata/kanata.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now kanata.service
 
-# 5. Hyprland: clear kb_options so XKB does not double-remap
-#    ~/.config/hypr/input.lua -> input = { kb_options = "", repeat_delay = 300, repeat_rate = 30 }
+# 5. Hyprland: compose:menu turns the menu keycode from r2 c into Compose;
+#    no other XKB remapping (kanata owns Caps/layers)
+#    ~/.config/hypr/input.lua -> input = { kb_options = "compose:menu", repeat_delay = 300, repeat_rate = 30 }
+
+# 6. Compose sequences
+cp xcompose/.XCompose ~/.XCompose
+omarchy restart xcompose   # apply ~/.XCompose changes
 ```
 
 The udev rule is one line:
@@ -97,6 +104,10 @@ Core mechanisms:
 - **Global overrides in every layer**: physical `caps` = `esc`, physical `[`
   = Backspace / Shift+`[` = Delete (`fork bspc del (lsft rsft)`), physical
   `\` = Enter.
+- **Compose from `r2`**: `c` is `@compose_key` = `(multi menu @to_base)` —
+  emits the `menu` keycode and drops back to `base` so the sequence keys
+  type normally. Hyprland's `compose:menu` makes that keycode `Multi_key`.
+  See [Compose / XCompose](#compose--xcompose).
 - **Armed leaders from `r2`**: `a` arms Super+Alt+Shift (`next_sas`), `d`
   arms Super+Ctrl (`next_sc`), `f` arms Super+Shift (`next_ss`). Each armed
   layer maps every key to `(multi <mods>-<key> @to_base)` — one shot, then
@@ -123,6 +134,35 @@ in the overview itself:
 4. **`base + Shift` is not a layer either** — it is ordinary shifted typing.
 5. The armed layers (`next_sc`/`next_ss`/`next_sas`) are described in the
    overview's layer guide; they are not separate matrix columns.
+
+## Compose / XCompose
+
+Compose is `Super` (tap, into `r2`) then `c`, then the sequence keys in
+`base` — e.g. `Super`, `c`, `m`, `s` = 😄. The chain has three parts, and
+all three are needed:
+
+1. **Kanata** (`kanata/kanata.kbd`): `r2` `c` = `@compose_key`
+   `(multi menu @to_base)`. Kanata has no native Compose output (its `comp`
+   key is the context-menu key), so it emits `menu` and returns to `base`.
+2. **Hyprland** (`~/.config/hypr/input.lua`): `kb_options = "compose:menu"`
+   remaps the `menu` keycode to `Multi_key` at the XKB level. Omarchy's
+   stock `omarchy:shift_caps_compose` does not work here — Kanata intercepts
+   Caps before XKB sees it.
+3. **Sequences** (`~/.XCompose`, copied in this repo as
+   `xcompose/.XCompose`): includes Omarchy's
+   `/usr/share/omarchy/default/xcompose` (system table via `include "%L"`,
+   emoji under `Multi_key m <letter>`, `Multi_key space space` = `—`) plus
+   the Identification slots `Multi_key space n` / `Multi_key space e`,
+   currently empty strings. fcitx5 serves the file
+   (`XCOMPOSEFILE=/home/test/.XCompose` in the session environment).
+   Apply edits with `omarchy restart xcompose`.
+
+`r2` `c` is the only Compose key in the layers. `c` in `r1`/`r1s` used to
+emit `menu` (the context-menu key); it was set to `XX` on 2026-12-28
+because `compose:menu` had silently turned it into a second Compose key.
+A physical Menu key is not in `defsrc`, passes through unmapped, and
+therefore also acts as Compose — intercepting it would mean adding `menu`
+to `defsrc` and mapping it in every layer.
 
 ## Layer indicator widget
 
@@ -151,6 +191,9 @@ Notes:
 - Kanata sleeps 2 s at startup ("release all keys") before grabbing devices.
 - Force-exit combo from the journal: `lctl+spc+esc` in pre-remap (physical)
   keys.
-- Editing `kanata.kbd` does not hot-reload the running service; restart it
-  (or click the bar widget). Validate with `--check` first — a broken config
-  plus `Restart=always` means a keyboard that flaps every 2 s.
+- Editing `kanata.kbd` does not auto-reload, but the TCP server can
+  hot-reload it without a restart or root:
+  `kanata msg -p 127.0.0.1:5829 reload` (verified 2026-12-27/28, layer
+  returns to `base`). Restarting the service also works. Validate with
+  `--check` first — a broken config plus `Restart=always` means a keyboard
+  that flaps every 2 s.
