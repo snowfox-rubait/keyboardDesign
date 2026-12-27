@@ -11,7 +11,7 @@ include "/usr/share/omarchy/default/xcompose"
 # Every sequence below was conflict-checked against the system table
 # (/usr/share/X11/locale/en_US.UTF-8/Compose) and Omarchy's default file:
 # none overrides an existing sequence, and none is a prefix of another.
-# Guide: xcompose/README.md in this repo.
+# Guide: xcompose/GUIDE.md in this repo.
 
 # Emoticons: type the emoticon, get the emoji
 # (":)" and "<3" already exist in the system table as ☺ and ♥)

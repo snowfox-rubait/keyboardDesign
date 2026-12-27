@@ -165,7 +165,7 @@ all three are needed:
    (`XCOMPOSEFILE=/home/test/.XCompose` in the session environment).
    Apply edits with `omarchy restart xcompose`. Full guide — every
    sequence, syntax, and the rules for adding more — in
-   [`xcompose/README.md`](xcompose/README.md).
+   [`xcompose/GUIDE.md`](xcompose/GUIDE.md).
 
 `r2` `c` is the only Compose key in the layers. `c` in `r1`/`r1s` used to
 emit `menu` (the context-menu key); it was set to `XX` on 2026-12-28

@@ -22,7 +22,7 @@ sequence — `m s` 😄, `f x` 🦊, `s h r` ¯\_(ツ)_/¯.
 | --- | --- |
 | [`KEYMAP_OVERVIEW.md`](KEYMAP_OVERVIEW.md) | Every intercepted key across all layers, modifier legend, layer activation, removed-keys checklist |
 | [`kanata-setup.md`](kanata-setup.md) | How it is installed and run: service, udev rule, reproduce steps, Compose/XCompose wiring, operating commands |
-| [`xcompose/README.md`](xcompose/README.md) | Full XCompose guide: chain, every sequence (Omarchy, system, custom), syntax, rules for adding more |
+| [`xcompose/GUIDE.md`](xcompose/GUIDE.md) | Full XCompose guide: chain, every sequence (Omarchy, system, custom), syntax, rules for adding more |
 | [`bijoy-bangla-keyboard-setup.md`](bijoy-bangla-keyboard-setup.md) | Bijoy 52 Bangla layout via fcitx5/m17n (not OpenBangla) |
 | [`probhat-bangla-keyboard-setup.md`](probhat-bangla-keyboard-setup.md) | Probhat (প্রভাত) fixed Bangla layout via fcitx5/m17n: layout tables, typing rules, practice resources |
 
