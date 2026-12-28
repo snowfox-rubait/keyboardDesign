@@ -179,6 +179,7 @@ Kaomoji and text snippets (public-safe strings only):
 | `t d` | `- [ ] ` (markdown todo) |
 | `t x` | `- [x] ` (markdown done) |
 | `g h` | `github.com/snowfox-rubait/` |
+| `a w w` | Assalamualaikum Warahmatullahi Wabarakatuh |
 
 ## Adding your own sequences
 
