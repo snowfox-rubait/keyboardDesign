@@ -180,6 +180,7 @@ Kaomoji and text snippets (public-safe strings only):
 | `t x` | `- [x] ` (markdown done) |
 | `g h` | `github.com/snowfox-rubait/` |
 | `a w w` | Assalamualaikum Warahmatullahi Wabarakatuh |
+| `w a w w` | Walaikum Assalam Warahmatullahi Wabarakatuh |
 
 ## Adding your own sequences
 
