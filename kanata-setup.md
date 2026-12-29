@@ -12,7 +12,8 @@ Companion files in this repo (exact copies from the PC):
   (see [Compose / XCompose](#compose--xcompose))
 - `kanata/kanata.service` — the systemd unit
 - `kanata/99-uinput.rules` — the udev rule
-- `kanata-layer-indicator/` — Omarchy bar widget that shows the active layer
+- The layer-indicator bar widget lives in its own repo:
+  [omarchy-kanata-layer-indicator](https://github.com/snowfox-rubait/omarchy-kanata-layer-indicator)
 
 ## Stack at a glance
 
@@ -176,13 +177,17 @@ to `defsrc` and mapping it in every layer.
 
 ## Layer indicator widget
 
-`~/.config/omarchy/plugins/kanata.layer-indicator/` (manifest + QML + JS,
-copied to `kanata-layer-indicator/` in this repo), enabled in
-`~/.config/omarchy/shell.json`. A small embedded Python client connects to
+`~/.config/omarchy/plugins/kanata.layer-indicator/` is a clone of
+[omarchy-kanata-layer-indicator](https://github.com/snowfox-rubait/omarchy-kanata-layer-indicator)
+(manifest + QML + JS), enabled in `~/.config/omarchy/shell.json`. Its
+restart sibling is
+[omarchy-kanata-restart](https://github.com/snowfox-rubait/omarchy-kanata-restart). A small embedded Python client connects to
 kanata's TCP server at `127.0.0.1:5829`, parses newline-delimited JSON
 `LayerChange` events, auto-reconnects every 2 s, and the bar shows
 `BASE` / `R1` / `R1 ⇧` / `R2` / `R2 ⇧` / `R3` / `R2 ❖^` / `R2 ❖⇧` /
-`R2 ❖⌥⇧`. Clicking it runs `sudo systemctl restart kanata.service`.
+`R2 ❖⌥⇧`. Clicking it (or the restart widget) runs `systemctl restart kanata.service`,
+authorized without a password by a scoped polkit rule
+(`/etc/polkit-1/rules.d/49-kanata-restart.rules`, restart of this unit only).
 This widget is the only consumer of the `-p 5829` flag; without it the flag
 can be dropped.
 

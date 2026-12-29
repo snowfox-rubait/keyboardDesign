@@ -34,7 +34,6 @@ sequence — `m s` 😄, `f x` 🦊, `s h r` ¯\_(ツ)_/¯.
 | [`kanata/kanata.service`](kanata/kanata.service) | systemd unit |
 | [`kanata/99-uinput.rules`](kanata/99-uinput.rules) | udev rule for `/dev/uinput` access |
 | [`xcompose/.XCompose`](xcompose/.XCompose) | Compose sequences: Omarchy defaults + custom starter pack |
-| [`kanata-layer-indicator/`](kanata-layer-indicator/) | Snapshot of the Omarchy bar widget showing the active layer (see note below) |
 
 ## Where things live
 
@@ -52,8 +51,8 @@ sequence — `m s` 😄, `f x` 🦊, `s h r` ¯\_(ツ)_/¯.
   [omarchy-kanata-layer-indicator](https://github.com/snowfox-rubait/omarchy-kanata-layer-indicator)
   and
   [omarchy-kanata-restart](https://github.com/snowfox-rubait/omarchy-kanata-restart).
-  The `kanata-layer-indicator/` copy here is a snapshot from before the
-  split and is not kept in sync.
+  No widget code lives in this repo anymore; the pre-split snapshot copy
+  was removed 2026-12-30.
 
 ## Reproduce
 
