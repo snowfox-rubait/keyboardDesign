@@ -1,7 +1,7 @@
 # Kanata Setup (Arch / Omarchy / Hyprland)
 
 How the layout in [`KEYMAP_OVERVIEW.md`](KEYMAP_OVERVIEW.md) is actually applied
-on the PC. Re-verified live on 2026-12-28: service running, config validates with
+on the PC. Re-verified live on 2026-12-30: service running as the user (not root), config validates with
 `kanata --cfg ~/.config/kanata/kanata.kbd --check` (exit 0).
 
 Companion files in this repo (exact copies from the PC):
@@ -21,17 +21,20 @@ Companion files in this repo (exact copies from the PC):
 | :--- | :--- |
 | Binary | `kanata 1.13.0`, package `kanata-bin 1.13.0-1` (AUR), `/usr/bin/kanata`, compiled with `cmd` actions disabled |
 | Config | `~/.config/kanata/kanata.kbd` (151 lines, converted from an earlier keyd layout) |
-| Runner | System service `kanata.service`, enabled, `WantedBy=multi-user.target`, `Restart=always`, `RestartSec=2` |
+| Runner | System service `kanata.service`, enabled, `WantedBy=multi-user.target`, `Restart=always`, `RestartSec=2` (system unit, user process — see below) |
 | Command line | `/usr/bin/kanata -c /home/test/.config/kanata/kanata.kbd -p 5829` |
 | TCP server | `-p 5829`, listening on `127.0.0.1:5829` only; feeds layer-change events to the bar widget |
-| Runs as | **root** (no `User=` in the unit) |
+| Runs as | **`test`** (`User=test`, `Group=test`, `SupplementaryGroups=input uinput` in the unit; converted from root 2026-12-30) |
 | Devices | No device filter in `defcfg`; kanata grabs keyboard-like `/dev/input/event*` devices itself and hot-plug watches for new ones. At boot it registered the HID keyboard (`04f3:0103`, incl. Consumer Control) and a `DP-3` device; the A4Tech mouse is not grabbed |
 | Unmapped keys | `process-unmapped-keys yes` — keys outside the 39 in `defsrc` pass through untouched |
 | Hyprland side | `~/.config/hypr/input.lua`: `kb_options = "compose:menu"` (the `menu` keycode Kanata emits on `r2` `c` becomes Compose/`Multi_key`; Kanata still owns Caps/layers), `repeat_delay = 300`, `repeat_rate = 30` |
 | Layer indicator | Omarchy plugin `kanata.layer-indicator` in the bar (see below) |
 
 No other remapper is running or installed (no keyd/kmonad/xremap), and there is
-no user-level autostart — the system service is the only launcher.
+no user-level autostart — the system service is the only launcher. It is a
+system unit running a user process, deliberately: boot coverage before login
+and the bar widgets' `systemctl restart kanata.service` (scoped polkit rule)
+keep working unchanged, with no root daemon.
 
 ## Reproducing it
 
@@ -73,14 +76,16 @@ KERNEL=="uinput", MODE="0660", GROUP="uinput", OPTIONS+="static_node=uinput"
 
 On this PC the user is in `input` (992) and `uinput` (1001), `/dev/uinput` is
 `root:uinput 0660`, and the `uinput` module is loaded (there is no
-`modules-load.d` entry for it). Note the inconsistency: that group/udev setup
-is what a **user-level** kanata needs, but the service runs as root, so for the
-service itself it is currently dead weight — it only matters for running
-kanata manually as the user. Running a root daemon that reads a
-user-writable config is the weakest part of this setup; `cmd` being compiled
-out limits the blast radius, but a user service (or `User=` +
-`SupplementaryGroups=input uinput` in the unit) would remove root entirely.
-Not changed yet — documented as-is.
+`modules-load.d` entry for it). That group/udev setup is what lets the service
+run as `test` instead of root: it did run as root until 2026-12-30, when
+`User=test`, `Group=test`, and `SupplementaryGroups=input uinput` were added
+to the unit (old unit backed up as
+`/etc/systemd/system/kanata.service.bak.<timestamp>`), the service was
+restarted through the polkit path, and the process came back as `test` with
+the keyboard devices registered and the layer widget reconnected. Note
+systemd also adds the user's own supplementary groups (here including
+`docker` and `wheel`), so this removes the root daemon, not every
+privilege-adjacent group the user belongs to.
 
 ## How the config implements the overview
 
@@ -197,7 +202,7 @@ can be dropped.
 systemctl status kanata.service          # is it up, since when
 journalctl -u kanata.service -b          # startup, device registration, hot-plug rescans
 kanata --cfg ~/.config/kanata/kanata.kbd --check   # validate before restarting
-sudo systemctl restart kanata.service    # apply a config change
+systemctl restart kanata.service         # apply a config change (polkit rule, no password)
 ss -tln | grep 5829                      # TCP layer-event server
 ```
 

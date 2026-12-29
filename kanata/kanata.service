@@ -5,6 +5,9 @@ After=local-fs.target
 
 [Service]
 Type=simple
+User=test
+Group=test
+SupplementaryGroups=input uinput
 ExecStart=/usr/bin/kanata -c /home/test/.config/kanata/kanata.kbd -p 5829
 Restart=always
 RestartSec=2
